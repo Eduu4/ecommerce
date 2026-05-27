@@ -1,0 +1,14 @@
+{
+  "name": "techstock-py",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Catalogo y gestion de productos tecnologicos con Supabase y Vercel.",
+  "scripts": {
+    "start": "node backend/server.js",
+    "check": "node --check api/products/index.js && node --check api/products/[id].js && node --check api/upload.js && node --check js/dataService.js && node --check js/admin.js && node --check js/catalog.js"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.45.4",
+    "formidable": "^3.5.1"
+  }
+}

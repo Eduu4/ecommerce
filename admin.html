@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Panel administrativo para gestion de inventario tecnologico en Paraguay.">
+  <title>TechStock PY | Administracion</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="admin">
+  <section class="login-screen" id="loginScreen">
+    <form class="login-card" id="loginForm">
+      <a class="brand login-brand" href="index.html">
+        <span class="brand-mark">TS</span>
+        <span>
+          <strong>TechStock PY</strong>
+          <small>Acceso administrativo</small>
+        </span>
+      </a>
+      <h1>Panel de gestion</h1>
+      <p class="muted">Usuario demo: <strong>admin</strong> / clave: <strong>admin123</strong></p>
+      <label>
+        Usuario
+        <input id="loginUser" type="text" autocomplete="username" required>
+      </label>
+      <label>
+        Contrasena
+        <input id="loginPass" type="password" autocomplete="current-password" required>
+      </label>
+      <button class="btn btn-primary" type="submit">Ingresar</button>
+      <p class="form-alert" id="loginAlert"></p>
+    </form>
+  </section>
+
+  <div class="app-shell is-hidden" id="adminApp">
+    <aside class="sidebar">
+      <a class="brand" href="admin.html">
+        <span class="brand-mark">TS</span>
+        <span>
+          <strong>TechStock PY</strong>
+          <small>Inventario</small>
+        </span>
+      </a>
+      <nav class="side-nav" aria-label="Administracion">
+        <a href="#dashboard" class="active">Dashboard</a>
+        <a href="#productos">Productos</a>
+        <a href="#estadisticas">Estadisticas</a>
+        <a href="index.html">Catalogo publico</a>
+      </nav>
+      <button class="btn btn-secondary" id="logoutBtn" type="button">Cerrar sesion</button>
+    </aside>
+
+    <main class="admin-main">
+      <header class="topbar admin-topbar">
+        <div>
+          <p class="eyebrow">Panel administrativo</p>
+          <h1>Control de stock y precios</h1>
+        </div>
+        <div class="top-actions">
+          <button class="btn btn-secondary" id="exportBtn" type="button">Exportar JSON</button>
+          <button class="btn btn-primary" id="newProductBtn" type="button">Agregar producto</button>
+        </div>
+      </header>
+
+      <section class="stats-grid" id="dashboard">
+        <article class="stat-card"><span>Total productos</span><strong id="statTotal">0</strong></article>
+        <article class="stat-card warning"><span>Bajo stock</span><strong id="statLow">0</strong></article>
+        <article class="stat-card"><span>Mas vendidos</span><strong id="statTop">SSD</strong></article>
+        <article class="stat-card"><span>Valor inventario</span><strong id="statInventory">G. 0</strong></article>
+        <article class="stat-card success"><span>Ganancia estimada</span><strong id="statProfit">G. 0</strong></article>
+      </section>
+
+      <section class="admin-panel" id="estadisticas">
+        <div class="section-heading compact">
+          <div>
+            <p class="eyebrow">Resumen operativo</p>
+            <h2>Distribucion por categoria</h2>
+          </div>
+        </div>
+        <div class="chart-bars" id="categoryChart"></div>
+      </section>
+
+      <section class="admin-panel" id="productos">
+        <div class="section-heading compact">
+          <div>
+            <p class="eyebrow">Gestion de productos</p>
+            <h2>Inventario</h2>
+          </div>
+        </div>
+        <div class="filters admin-filters">
+          <label>
+            <span>Buscar</span>
+            <input id="adminSearch" type="search" placeholder="Nombre, marca, SKU">
+          </label>
+          <label>
+            <span>Categoria</span>
+            <select id="adminCategory"></select>
+          </label>
+          <label>
+            <span>Marca</span>
+            <select id="adminBrand"></select>
+          </label>
+          <label>
+            <span>Ordenar</span>
+            <select id="adminSort">
+              <option value="recent">Ultimos</option>
+              <option value="priceDesc">Precio venta</option>
+              <option value="stockAsc">Stock bajo</option>
+              <option value="profitDesc">Ganancia</option>
+            </select>
+          </label>
+        </div>
+        <div class="table-wrap">
+          <table class="product-table">
+            <thead>
+              <tr>
+                <th>Producto</th>
+                <th>Categoria</th>
+                <th>Compra</th>
+                <th>Venta</th>
+                <th>Ganancia</th>
+                <th>Stock</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="productsTable"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog class="product-modal form-modal" id="productFormModal">
+    <button class="icon-close" id="closeFormModal" aria-label="Cerrar formulario">x</button>
+    <form id="productForm" class="product-form">
+      <h2 id="formTitle">Agregar producto</h2>
+      <input type="hidden" id="productId">
+      <div class="form-grid">
+        <label>Nombre<input id="nombre" required></label>
+        <label>Categoria<input id="categoria" list="categoryOptions" required></label>
+        <label>Marca<input id="marca" required></label>
+        <label>SKU<input id="sku" required></label>
+        <label>Precio compra<input id="precio_compra" type="number" min="0" required></label>
+        <label>Precio venta<input id="precio_venta" type="number" min="0" required></label>
+        <label>Stock<input id="stock" type="number" min="0" required></label>
+        <label>Estado
+          <select id="estado">
+            <option>Disponible</option>
+            <option>Bajo stock</option>
+            <option>Agotado</option>
+            <option>Reservado</option>
+          </select>
+        </label>
+        <label>Proveedor<input id="proveedor"></label>
+        <label>Garantia<input id="garantia" placeholder="12 meses"></label>
+        <label>Fecha ingreso<input id="fecha_ingreso" type="date"></label>
+        <label>Rutas de imagen<input id="imagenes" placeholder="img/products/producto.jpg, img/products/extra.jpg"></label>
+        <label>Archivos imagen<input id="imageFiles" type="file" accept="image/*" multiple></label>
+      </div>
+      <label>Descripcion<textarea id="descripcion" rows="4"></textarea></label>
+      <div class="image-preview" id="formImagePreview"></div>
+      <datalist id="categoryOptions"></datalist>
+      <div class="form-actions">
+        <button class="btn btn-secondary" type="button" id="cancelFormBtn">Cancelar</button>
+        <button class="btn btn-primary" type="submit">Guardar producto</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="js/dataService.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

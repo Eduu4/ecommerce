@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Catalogo de productos informaticos y electronicos para compra y reventa en Paraguay.">
+  <meta name="keywords" content="tecnologia Paraguay, celulares, notebooks, gamer, marketplace, accesorios">
+  <title>TechStock PY | Catalogo tecnologico</title>
+  <link rel="preload" href="css/styles.css" as="style">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="catalog">
+  <header class="topbar public-topbar">
+    <a class="brand" href="index.html" aria-label="TechStock PY inicio">
+      <span class="brand-mark">TS</span>
+      <span>
+        <strong>TechStock PY</strong>
+        <small>Catalogo tecnologico</small>
+      </span>
+    </a>
+    <nav class="top-actions" aria-label="Navegacion principal">
+      <a class="ghost-link" href="#catalogo">Productos</a>
+      <a class="ghost-link" href="admin.html">Panel admin</a>
+      <a class="primary-link" id="mainWhatsApp" href="#" target="_blank" rel="noopener">WhatsApp</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <p class="eyebrow">Compra y reventa en Paraguay</p>
+        <h1>Catalogo premium para productos informaticos y electronicos.</h1>
+        <p class="hero-copy">Organiza stock, precios, imagenes y consultas comerciales con una experiencia lista para crecer a ecommerce.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#catalogo">Ver catalogo</a>
+          <a class="btn btn-secondary" href="admin.html">Administrar stock</a>
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="device-card main-device">
+          <span>Galaxy A55</span>
+          <strong>G. 2.300.000</strong>
+        </div>
+        <div class="device-card side-device">
+          <span>SSD NVMe</span>
+          <strong>+48% margen</strong>
+        </div>
+        <div class="pulse-grid"></div>
+      </div>
+    </section>
+
+    <section class="catalog-shell" id="catalogo">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Catalogo publico</p>
+          <h2>Productos disponibles</h2>
+        </div>
+        <p class="muted">Busqueda en tiempo real, filtros y consultas directas por WhatsApp.</p>
+      </div>
+
+      <div class="filters">
+        <label class="search-box">
+          <span>Buscar</span>
+          <input id="catalogSearch" type="search" placeholder="Celular, SSD, marca o SKU">
+        </label>
+        <label>
+          <span>Categoria</span>
+          <select id="catalogCategory"></select>
+        </label>
+        <label>
+          <span>Marca</span>
+          <select id="catalogBrand"></select>
+        </label>
+        <label>
+          <span>Ordenar</span>
+          <select id="catalogSort">
+            <option value="recent">Ultimos agregados</option>
+            <option value="priceAsc">Precio menor</option>
+            <option value="priceDesc">Precio mayor</option>
+            <option value="stockDesc">Mayor stock</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="catalog-grid" id="catalogGrid" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <dialog class="product-modal" id="productModal">
+    <button class="icon-close" id="closeProductModal" aria-label="Cerrar detalle">x</button>
+    <div id="productDetail"></div>
+  </dialog>
+
+  <footer class="footer">
+    <!-- <span>TechStock PY</span> -->
+    <!--Catalogo de productos informaticos y electronicos para compra y reventa en Paraguay.-->
+  </footer>
+
+  <script src="js/dataService.js"></script>
+  <script src="js/catalog.js"></script>
+</body>
+</html>

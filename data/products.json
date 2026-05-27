@@ -1,0 +1,142 @@
+[
+  {
+    "id": 8,
+    "nombre": "Jwuuw",
+    "categoria": "8w8w",
+    "marca": "Wuwi",
+    "descripcion": "",
+    "precio_compra": 100000,
+    "precio_venta": 10000000,
+    "stock": 1,
+    "estado": "Disponible",
+    "fecha_ingreso": "2026-05-27",
+    "sku": "1111",
+    "proveedor": "",
+    "garantia": "1",
+    "imagenes": []
+  },
+  {
+    "id": 7,
+    "nombre": "prueba",
+    "categoria": "Monitores",
+    "marca": "prueba",
+    "descripcion": "",
+    "precio_compra": 50000,
+    "precio_venta": 100000,
+    "stock": 1,
+    "estado": "Disponible",
+    "fecha_ingreso": "2026-05-27",
+    "sku": "123123",
+    "proveedor": "1",
+    "garantia": "1",
+    "imagenes": []
+  },
+  {
+    "id": 1,
+    "nombre": "Samsung Galaxy A55 5G",
+    "categoria": "Celulares Samsung",
+    "marca": "Samsung",
+    "descripcion": "Smartphone 5G con pantalla Super AMOLED, 8GB RAM, 256GB de almacenamiento y camara de alta resolucion.",
+    "precio_compra": 1800000,
+    "precio_venta": 2300000,
+    "stock": 3,
+    "estado": "Disponible",
+    "fecha_ingreso": "2026-05-10",
+    "sku": "SAM-A55-256-BK",
+    "proveedor": "Importadora Asuncion",
+    "garantia": "12 meses",
+    "imagenes": [
+      "img/products/samsung-a55.svg"
+    ]
+  },
+  {
+    "id": 2,
+    "nombre": "Teclado Mecanico Redragon Kumara K552",
+    "categoria": "Teclados mecanicos",
+    "marca": "Redragon",
+    "descripcion": "Teclado mecanico compacto con switches rojos, iluminacion RGB y estructura resistente para setup gamer.",
+    "precio_compra": 210000,
+    "precio_venta": 330000,
+    "stock": 8,
+    "estado": "Disponible",
+    "fecha_ingreso": "2026-05-12",
+    "sku": "RED-K552-RGB",
+    "proveedor": "Distribuidor Gamer PY",
+    "garantia": "6 meses",
+    "imagenes": [
+      "img/products/keyboard-rgb.svg"
+    ]
+  },
+  {
+    "id": 3,
+    "nombre": "Mouse Logitech G502 Hero",
+    "categoria": "Mouse gamer",
+    "marca": "Logitech",
+    "descripcion": "Mouse gamer con sensor HERO 25K, pesos ajustables y botones programables.",
+    "precio_compra": 285000,
+    "precio_venta": 420000,
+    "stock": 2,
+    "estado": "Bajo stock",
+    "fecha_ingreso": "2026-05-14",
+    "sku": "LOG-G502-HERO",
+    "proveedor": "Tech Center PY",
+    "garantia": "12 meses",
+    "imagenes": [
+      "img/products/mouse-gamer.svg"
+    ]
+  },
+  {
+    "id": 4,
+    "nombre": "Monitor Samsung Odyssey G3 24",
+    "categoria": "Monitores",
+    "marca": "Samsung",
+    "descripcion": "Monitor gamer Full HD de 24 pulgadas, 165Hz, 1ms y soporte ergonomico.",
+    "precio_compra": 980000,
+    "precio_venta": 1350000,
+    "stock": 4,
+    "estado": "Disponible",
+    "fecha_ingreso": "2026-05-16",
+    "sku": "SAM-ODY-G3-24",
+    "proveedor": "Importadora Asuncion",
+    "garantia": "12 meses",
+    "imagenes": [
+      "img/products/monitor-gamer.svg"
+    ]
+  },
+  {
+    "id": 5,
+    "nombre": "SSD Kingston NV2 1TB NVMe",
+    "categoria": "SSD",
+    "marca": "Kingston",
+    "descripcion": "Unidad SSD M.2 NVMe de 1TB para notebooks y PC de alto rendimiento.",
+    "precio_compra": 330000,
+    "precio_venta": 490000,
+    "stock": 11,
+    "estado": "Disponible",
+    "fecha_ingreso": "2026-05-18",
+    "sku": "KIN-NV2-1TB",
+    "proveedor": "Hardware PY",
+    "garantia": "24 meses",
+    "imagenes": [
+      "img/products/ssd-nvme.svg"
+    ]
+  },
+  {
+    "id": 6,
+    "nombre": "Notebook ASUS TUF Gaming A15",
+    "categoria": "Notebooks",
+    "marca": "Asus",
+    "descripcion": "Notebook gamer Ryzen 7, RTX 4060, 16GB RAM, SSD 1TB y pantalla 144Hz.",
+    "precio_compra": 6100000,
+    "precio_venta": 7350000,
+    "stock": 1,
+    "estado": "Bajo stock",
+    "fecha_ingreso": "2026-05-20",
+    "sku": "ASU-TUF-A15-R7",
+    "proveedor": "Importadora Premium",
+    "garantia": "12 meses",
+    "imagenes": [
+      "img/products/notebook-gamer.svg"
+    ]
+  }
+]
